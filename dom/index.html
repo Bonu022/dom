@@ -1,0 +1,100 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <title>Yoshni hisoblash</title>
+  <style>
+    body {
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial, sans-serif;
+    }
+
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      width: 300px;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+
+    h2 {
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      font-size: 16px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: #667eea;
+    }
+
+    button {
+      margin-top: 15px;
+      width: 100%;
+      padding: 10px;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      background: #667eea;
+      color: white;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #5563d6;
+    }
+
+    #natija {
+      margin-top: 20px;
+      font-size: 18px;
+      font-weight: bold;
+      color: #333;
+    }
+
+    .error {
+      color: red;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h2>Yoshni aniqlash</h2>
+    <input type="number" id="yil" placeholder="Tug‘ilgan yil">
+    <button onclick="hisobla()">Hisobla</button>
+    <div id="natija"></div>
+  </div>
+
+  <script>
+    function hisobla() {
+      const yil = document.getElementById("yil").value;
+      const hozirgiYil = new Date().getFullYear();
+      const natija = document.getElementById("natija");
+
+      if (yil === "" || yil > hozirgiYil || yil < 1900) {
+        natija.innerHTML = "<span class='error'>To‘g‘ri yil kiriting!</span>";
+        return;
+      }
+
+      const yosh = hozirgiYil - yil;
+      natija.textContent = `Siz ${yosh} yoshdasiz`;
+    }
+    Number('10')
+  </script>
+
+</body>
+</html>
